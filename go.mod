@@ -1,3 +1,3 @@
-module oss.w-a-t.group/u128
+module oss.w-a-t.group/ulong
 
-go 1.21.8
+go 1.25

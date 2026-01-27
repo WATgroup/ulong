@@ -1,4 +1,4 @@
-package u128
+package ulong
 
 import (
 	"unsafe"
