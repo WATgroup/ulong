@@ -9,7 +9,7 @@ type Uint128 struct {
 	lo uint64
 }
 
-func New(hi, lo uint64) Uint128 {
+func New128(hi, lo uint64) Uint128 {
 	return Uint128{hi, lo}
 }
 
