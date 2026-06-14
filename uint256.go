@@ -15,7 +15,7 @@ type Uint256 struct {
 	a uint64
 }
 
-func New256(a,b,c,d uint64) Uint256 {
+func New256(a, b, c, d uint64) Uint256 {
 	return Uint256{a, b, c, d}
 }
 
@@ -40,10 +40,20 @@ func U256toSlice(x Uint256) (ret [32]byte) {
 	return
 }
 
+func (u Uint256) Bytes() []byte {
+	buf := U256toSlice(u)
+	return buf[:]
+}
+
 // From "net/netip": isZero reports whether u == 0.
 //
 // It's faster than u == (uint256{}) because the compiler will insert
 // a branch for its eq algorithm's generated code.
 func (u Uint256) isZero() bool {
-	return 0 == (u.d|u.c|u.b|u.a)
+	return 0 == (u.d | u.c | u.b | u.a)
+}
+
+func (u Uint256) Equal(x Uint256) bool {
+	//return constantTimeCompare(*(*[]byte)(unsafe.Pointer(&u)), *(*[]byte)(unsafe.Pointer(&x)))
+	return 0 == ctcUint256(u, x)
 }

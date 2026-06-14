@@ -28,6 +28,11 @@ func U128toSlice(x Uint128) (ret [16]byte) {
 	return
 }
 
+func (u Uint128) Bytes() []byte {
+	buf := U128toSlice(u)
+	return buf[:]
+}
+
 // From "net/netip": isZero reports whether u == 0.
 //
 // It's faster than u == (uint128{}) because the compiler (as of Go
@@ -35,4 +40,9 @@ func U128toSlice(x Uint128) (ret [16]byte) {
 // its eq alg's generated code.
 func (u Uint128) isZero() bool {
 	return u.hi|u.lo == 0
+}
+
+func (u Uint128) Equal(x Uint128) bool {
+	//return constantTimeCompare(*(*[]byte)(unsafe.Pointer(&u)), *(*[]byte)(unsafe.Pointer(&x)))
+	return 0 == ctcUint128(u, x)
 }
